@@ -1,0 +1,3155 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>造紙技術操作指引手冊</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+            padding: 40px 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(59, 130, 246, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            color: #dbeafe;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            background: rgba(30, 41, 59, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.6);
+            color: #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(15, 23, 42, 0.9);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .search-box::placeholder {
+            color: #64748b;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        .sidebar {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 25px;
+            border-radius: 16px;
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .sidebar h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #60a5fa;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .nav-item {
+            padding: 12px 15px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: #cbd5e1;
+            font-weight: 500;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: rgba(59, 130, 246, 0.15);
+            border-left-color: #3b82f6;
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        .nav-item.active {
+            background: rgba(59, 130, 246, 0.25);
+            border-left-color: #3b82f6;
+            color: #fff;
+        }
+
+        .content-area {
+            min-height: 100vh;
+        }
+
+        .section {
+            background: rgba(30, 41, 59, 0.6);
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.15);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 15px 0;
+            border-bottom: 2px solid rgba(59, 130, 246, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #60a5fa;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-badge {
+            background: rgba(59, 130, 246, 0.2);
+            color: #93c5fd;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5rem;
+            color: #60a5fa;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.collapsed {
+            transform: rotate(-90deg);
+        }
+
+        .questions-container {
+            display: grid;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .question-card {
+            background: rgba(15, 23, 42, 0.6);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .question-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            background: rgba(30, 41, 59, 0.4);
+        }
+
+        .question-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            flex: 1;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .answer-content {
+            padding: 25px;
+            display: none;
+            line-height: 1.8;
+            color: #cbd5e1;
+        }
+
+        .answer-content.show {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer-content ul, .answer-content ol {
+            margin: 15px 0;
+            padding-left: 25px;
+        }
+
+        .answer-content li {
+            margin: 8px 0;
+            line-height: 1.7;
+        }
+
+        .answer-content strong {
+            color: #60a5fa;
+            font-weight: 600;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 30px rgba(59, 130, 246, 0.6);
+        }
+
+        .section-color-1 { border-left: 4px solid #3b82f6; }
+        .section-color-2 { border-left: 4px solid #8b5cf6; }
+        .section-color-3 { border-left: 4px solid #ec4899; }
+        .section-color-4 { border-left: 4px solid #f59e0b; }
+        .section-color-5 { border-left: 4px solid #10b981; }
+        .section-color-6 { border-left: 4px solid #06b6d4; }
+        .section-color-7 { border-left: 4px solid #ef4444; }
+        .section-color-8 { border-left: 4px solid #6366f1; }
+        .section-color-9 { border-left: 4px solid #14b8a6; }
+
+        .kuse-branding {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #64748b;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            z-index: 999;
+        }
+
+        .kuse-branding:hover {
+            color: #3b82f6;
+        }
+
+        .kuse-branding svg {
+            height: 1.2em;
+            transition: all 0.3s ease;
+        }
+
+        .kuse-branding:hover svg {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                top: 0;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .search-container,
+            .sidebar,
+            .back-to-top,
+            .kuse-branding,
+            .toggle-icon {
+                display: none !important;
+            }
+
+            .section,
+            .question-card {
+                background: white;
+                border: 1px solid #ccc;
+                page-break-inside: avoid;
+            }
+
+            .answer-content {
+                display: block !important;
+            }
+
+            .section-title,
+            .question-title {
+                color: black;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>造紙技術操作指引手冊</h1>
+            <p>完整造紙工藝流程技術問答集 - 涵蓋濕部、壓水部、烘缸部等9大章節共129個專業問題</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" id="searchBox" class="search-box" placeholder="搜尋問題關鍵字...">
+        </div>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <h2>章節導航</h2>
+                <div class="nav-item active" data-section="section1">第一節：濕部操作 (39)</div>
+                <div class="nav-item" data-section="section2">第二節：壓水部操作 (22)</div>
+                <div class="nav-item" data-section="section3">第三節：烘缸部操作 (19)</div>
+                <div class="nav-item" data-section="section4">第四節：表面上膠部 (3)</div>
+                <div class="nav-item" data-section="section5">第五節：壓光機操作 (13)</div>
+                <div class="nav-item" data-section="section6">第六節：複捲機操作 (11)</div>
+                <div class="nav-item" data-section="section7">第七節：傳動系統 (2)</div>
+                <div class="nav-item" data-section="section8">第八節：紙病診斷</div>
+                <div class="nav-item" data-section="section9">第九節：紙廠管理 (19)</div>
+            </aside>
+
+            <main class="content-area">
+                <section id="section1" class="section section-color-1">
+                    <div class="section-header">
+                        <div class="section-title">
+                            第一節：濕部操作指引
+                            <span class="section-badge">39個問題</span>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="questions-container">
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 1</span>
+                                <div class="question-title">紙匹上的污點如何消除?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>檢查頭箱的清潔度，確保無雜質累積</li>
+                                    <li>檢查網部噴淋水系統，確保過濾器正常運作</li>
+                                    <li>檢查伏輥表面是否有附著物，必要時進行研磨</li>
+                                    <li>檢查白水系統，確保循環水質良好</li>
+                                    <li>調整真空度，避免污物被吸附到紙面</li>
+                                    <li>定期清理網案輥和導向輥</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 2</span>
+                                <div class="question-title">如何克服紙匹上的空氣問題?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>檢查頭箱配料系統的密封性，防止空氣進入</li>
+                                    <li>調整頭箱內的氣墊壓力</li>
+                                    <li>確保真空系統運作正常，避免空氣滯留</li>
+                                    <li>檢查網部脫水元件，確保均勻脫水</li>
+                                    <li>適當調整網速與漿速的速比</li>
+                                    <li>使用消泡劑控制泡沫產生</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 3</span>
+                                <div class="question-title">如何處理原生漿或紙機配料中游離度突然的發生變化?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>立即檢測游離度數值，確認變化程度</li>
+                                    <li>調整打漿機的運轉參數，控制打漿度</li>
+                                    <li>檢查配料比例，必要時調整原生漿與回收漿比例</li>
+                                    <li>調整頭箱濃度以補償游離度變化</li>
+                                    <li>監控脫水速度，調整真空度</li>
+                                    <li>記錄變化原因，建立預防措施</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 4</span>
+                                <div class="question-title">原生漿或配料的濃度變化如何補償?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>使用濃度自動控制系統進行即時調整</li>
+                                    <li>調整稀釋水流量以維持目標濃度</li>
+                                    <li>檢查配料箱攪拌系統，確保濃度均勻</li>
+                                    <li>調整頭箱壓力以補償濃度變化對流量的影響</li>
+                                    <li>監控紙張定量，確保產品質量穩定</li>
+                                    <li>必要時調整機速以維持生產穩定性</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 5</span>
+                                <div class="question-title">填料(Filler)濃度的變化應如何補償?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>調整填料添加泵的流量以維持目標添加量</li>
+                                    <li>檢查填料儲槽的攪拌系統，防止沉澱</li>
+                                    <li>監控紙張灰分含量，確保符合規格</li>
+                                    <li>調整助留劑用量以補償填料留著率變化</li>
+                                    <li>檢查白水系統，避免填料過度循環</li>
+                                    <li>記錄填料濃度變化，建立補償曲線</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 6</span>
+                                <div class="question-title">PH值突然變化時,如何做補償?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>使用pH自動控制系統進行即時調整</li>
+                                    <li>添加硫酸鋁或鹼性物質進行中和</li>
+                                    <li>檢查水源pH值，確認變化來源</li>
+                                    <li>調整施膠劑用量以適應pH變化</li>
+                                    <li>監控助留助濾效果，必要時調整用量</li>
+                                    <li>檢查白水循環系統，防止pH累積性變化</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 7</span>
+                                <div class="question-title">頭箱內的水頭下降如何更正之?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>檢查供漿泵運轉狀況，確保流量穩定</li>
+                                    <li>清理頭箱進漿管路，去除堵塞物</li>
+                                    <li>檢查頭箱唇板開度，確認無異常變化</li>
+                                    <li>調整稀釋水流量以維持水頭</li>
+                                    <li>檢查氣墊壓力控制系統</li>
+                                    <li>監控網速，避免過度脫水導致水頭不足</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 8</span>
+                                <div class="question-title">過量的水流到頭箱如何會影響到操作?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>影響與處理：</strong></p>
+                                <ul>
+                                    <li><strong>濃度降低：</strong>導致紙張定量不足，需調整配料濃度</li>
+                                    <li><strong>脫水困難：</strong>增加真空負荷，可能導致紙頁濕強度不足</li>
+                                    <li><strong>留著率下降：</strong>細小纖維和填料流失增加</li>
+                                    <li><strong>紙張勻度變差：</strong>過多水分影響纖維交織</li>
+                                    <li><strong>處理方法：</strong>調整稀釋水閥門，降低供水量</li>
+                                    <li><strong>預防措施：</strong>安裝流量控制系統，設定上限警報</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 9</span>
+                                <div class="question-title">頭箱濃度較高,在操作上有什麼影響?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>影響與處理：</strong></p>
+                                <ul>
+                                    <li><strong>纖維交織改善：</strong>有利於提高紙張強度</li>
+                                    <li><strong>脫水速度加快：</strong>減輕真空系統負荷</li>
+                                    <li><strong>勻度可能變差：</strong>濃度過高時纖維分散不良</li>
+                                    <li><strong>留著率提高：</strong>減少細小纖維流失</li>
+                                    <li><strong>唇板易堵塞：</strong>需加強清潔維護</li>
+                                    <li><strong>最佳範圍：</strong>根據紙種維持在0.8-1.2%之間</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 10</span>
+                                <div class="question-title">如何改變來促進交織?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>促進方法：</strong></p>
+                                <ul>
+                                    <li>調整網速與漿速的速比，增加擾動</li>
+                                    <li>使用網案輥或搖振裝置增加橫向纖維分布</li>
+                                    <li>適當提高頭箱濃度</li>
+                                    <li>調整頭箱唇板開度，控制射流角度</li>
+                                    <li>優化打漿工藝，提高纖維柔韌性</li>
+                                    <li>使用助留劑改善纖維網絡形成</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 11</span>
+                                <div class="question-title">紙機橫向基重變異如何更正之?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>調整頭箱唇板開度，使用調節螺栓進行微調</li>
+                                    <li>檢查頭箱內部整流裝置，確保漿流均勻</li>
+                                    <li>調整稀釋水噴嘴分布，改善橫向濃度分布</li>
+                                    <li>檢查網部張力，確保橫向張力均勻</li>
+                                    <li>使用定量分布掃描儀進行實時監控</li>
+                                    <li>定期校準頭箱唇板平行度</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 12</span>
+                                <div class="question-title">平抽水箱真空變異如何做補救?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>檢查真空泵運轉狀況，確保抽吸能力正常</li>
+                                    <li>清理真空箱面板孔眼，去除堵塞物</li>
+                                    <li>檢查密封條磨損情況，及時更換</li>
+                                    <li>調整各真空箱的真空度分配</li>
+                                    <li>檢查白水管路，確保排水順暢</li>
+                                    <li>監控網部脫水情況，優化真空曲線</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 13</span>
+                                <div class="question-title">伏輥真空變異如何去做修正?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>檢查伏輥真空系統密封性</li>
+                                    <li>清理伏輥表面孔眼，防止堵塞</li>
+                                    <li>調整伏輥真空度，優化脫水效果</li>
+                                    <li>檢查伏輥軸承和密封裝置</li>
+                                    <li>監控伏輥壓區壓力分布</li>
+                                    <li>定期對伏輥進行研磨維護</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 14</span>
+                                <div class="question-title">如何避免頭箱且/或網迴轉噴淋水阻塞?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>預防措施：</strong></p>
+                                <ul>
+                                    <li>安裝有效的過濾系統，建議使用100目以上濾網</li>
+                                    <li>定期檢查和清洗過濾器</li>
+                                    <li>使用軟化水或經處理的工藝水</li>
+                                    <li>定期清洗噴嘴，防止礦物質沉積</li>
+                                    <li>監控水壓和流量，及時發現堵塞徵兆</li>
+                                    <li>使用防堵塞型噴嘴設計</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 15</span>
+                                <div class="question-title">紙匹內的斑點(Blotches)如何消除?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>檢查配料系統，確保漿料分散均勻</li>
+                                    <li>改善打漿工藝，避免纖維束形成</li>
+                                    <li>檢查頭箱整流裝置，確保漿流穩定</li>
+                                    <li>調整助留劑添加點和用量</li>
+                                    <li>檢查網部脫水均勻性</li>
+                                    <li>清理白水系統，去除污染物</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 16</span>
+                                <div class="question-title">針孔(Pinhole)發生應如何做才能消除或減少之?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>加強除氣處理，使用真空脫氣系統</li>
+                                    <li>調整pH值，避免氣體產生</li>
+                                    <li>使用消泡劑控制泡沫</li>
+                                    <li>檢查真空系統，確保脫水均勻</li>
+                                    <li>降低配料溫度，減少氣體溶解度變化</li>
+                                    <li>改善漿料分散性，減少氣泡滯留</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 17</span>
+                                <div class="question-title">粗糙邊(Grainy edges)如何做改善?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>調整頭箱唇板邊緣開度</li>
+                                    <li>檢查邊部噴淋水壓力和角度</li>
+                                    <li>優化邊部真空度分布</li>
+                                    <li>調整網部張力，確保邊部平整</li>
+                                    <li>檢查成型板邊緣磨損情況</li>
+                                    <li>使用邊部加強裝置改善纖維分布</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 18</span>
+                                <div class="question-title">如何減少漿料黏貼在網上的發生?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>定期清洗網部，保持網面清潔</li>
+                                    <li>調整噴淋水壓力和角度</li>
+                                    <li>使用適當的清網劑</li>
+                                    <li>檢查網部張力，避免過緊或過鬆</li>
+                                    <li>調整真空度，防止過度吸附</li>
+                                    <li>改善漿料配方，減少黏性物質</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 19</span>
+                                <div class="question-title">漿料溫度的變化如何減至最小?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制措施：</strong></p>
+                                <ul>
+                                    <li>安裝溫度控制系統，維持穩定溫度</li>
+                                    <li>使用熱交換器調節水溫</li>
+                                    <li>保溫配料管路，減少熱量散失</li>
+                                    <li>控制白水回用溫度</li>
+                                    <li>監控環境溫度變化，及時調整</li>
+                                    <li>建立溫度補償機制</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 20</span>
+                                <div class="question-title">應該怎麼做才可以避免伏坑(Couchpit)溢流?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>預防措施：</strong></p>
+                                <ul>
+                                    <li>定期清理伏坑，防止沉積物累積</li>
+                                    <li>檢查排水系統，確保暢通</li>
+                                    <li>調整白水回收流量，避免過載</li>
+                                    <li>監控液位，設置警報系統</li>
+                                    <li>檢查真空系統，確保脫水效率</li>
+                                    <li>優化白水循環系統設計</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 21</span>
+                                <div class="question-title">濕壓水毛布如何安裝?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>安裝步驟：</strong></p>
+                                <ul>
+                                    <li>清潔所有輥面，確保無雜物</li>
+                                    <li>檢查毛布接頭，確保平整牢固</li>
+                                    <li>按正確方向穿布，注意運行面</li>
+                                    <li>調整張力，確保均勻分布</li>
+                                    <li>檢查導向系統，確保正常運作</li>
+                                    <li>慢速試運轉，觀察運行狀況</li>
+                                    <li>調整噴淋水系統，確保清洗效果</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 22</span>
+                                <div class="question-title">當色料發生漏失的時候應如何處理?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>處理步驟：</strong></p>
+                                <ul>
+                                    <li>立即檢查色料添加系統，找出漏失點</li>
+                                    <li>調整助留劑用量，提高色料留著率</li>
+                                    <li>檢查pH值，確保在最佳範圍</li>
+                                    <li>監控白水顏色，評估漏失程度</li>
+                                    <li>調整色料添加點，改善分散效果</li>
+                                    <li>必要時增加色料用量以補償損失</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 23</span>
+                                <div class="question-title">當內部上膠不足應做如何處理?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>處理方案：</strong></p>
+                                <ul>
+                                    <li>增加施膠劑添加量</li>
+                                    <li>調整pH值至最佳施膠範圍(4.5-5.5)</li>
+                                    <li>檢查硫酸鋁用量，確保充分反應</li>
+                                    <li>改善施膠劑分散效果</li>
+                                    <li>調整施膠劑添加點位置</li>
+                                    <li>檢查施膠劑質量和有效成分</li>
+                                    <li>優化烘乾溫度，促進施膠劑固化</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 24</span>
+                                <div class="question-title">下述的物理性質發生改變時應做如何處理?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>通用處理原則：</strong></p>
+                                <ul>
+                                    <li><strong>強度下降：</strong>調整打漿度、增加長纖維比例、檢查施膠效果</li>
+                                    <li><strong>平滑度變差：</strong>調整壓光壓力、檢查烘乾條件、優化配料</li>
+                                    <li><strong>白度降低：</strong>檢查漂白效果、控制雜質、調整染料用量</li>
+                                    <li><strong>不透明度變化：</strong>調整填料用量、控制打漿度、優化纖維配比</li>
+                                    <li><strong>定量波動：</strong>穩定頭箱濃度、調整唇板開度、控制機速</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 25</span>
+                                <div class="question-title">網子的使用壽命較短應做如何改善?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>改善措施：</strong></p>
+                                <ul>
+                                    <li>檢查網部張力，避免過度拉伸</li>
+                                    <li>調整噴淋水壓力，防止過度沖擊</li>
+                                    <li>定期檢查網部輥面，去除粗糙點</li>
+                                    <li>優化真空度設定，減少磨損</li>
+                                    <li>使用適當的清網劑，避免腐蝕</li>
+                                    <li>改善網部對中系統，防止邊緣磨損</li>
+                                    <li>控制漿料pH值，減少化學腐蝕</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 26</span>
+                                <div class="question-title">假如網子振動減弱應做如何處理?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>處理方案：</strong></p>
+                                <ul>
+                                    <li>檢查振動裝置電機運轉狀況</li>
+                                    <li>調整振動頻率和振幅</li>
+                                    <li>檢查振動軸承，必要時更換</li>
+                                    <li>清理振動裝置，去除積料</li>
+                                    <li>檢查傳動系統，確保動力傳遞正常</li>
+                                    <li>調整網部張力，優化振動效果</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 27</span>
+                                <div class="question-title">改變振動的頻率將會有什麼樣的效果?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>頻率影響：</strong></p>
+                                <ul>
+                                    <li><strong>提高頻率：</strong>改善橫向纖維分布、提高勻度、減少縱向條痕</li>
+                                    <li><strong>降低頻率：</strong>增強脫水效果、改善留著率、可能影響勻度</li>
+                                    <li><strong>最佳範圍：</strong>根據紙種和車速，通常在100-300次/分</li>
+                                    <li><strong>調整原則：</strong>逐步調整，觀察紙張質量變化</li>
+                                    <li><strong>注意事項：</strong>避免與機械共振頻率重合</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 28</span>
+                                <div class="question-title">當網子自動導向裝置異常,有何建議措施?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>處理措施：</strong></p>
+                                <ul>
+                                    <li>檢查感應器是否正常工作</li>
+                                    <li>清潔感應器表面，去除污物</li>
+                                    <li>檢查液壓或氣動系統壓力</li>
+                                    <li>校準導向系統基準位置</li>
+                                    <li>檢查控制電路和接線</li>
+                                    <li>必要時切換至手動模式操作</li>
+                                    <li>定期維護保養導向裝置</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 29</span>
+                                <div class="question-title">網子滑動或溜動,應該如何做才能克服?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>增加網部張力，確保足夠摩擦力</li>
+                                    <li>檢查驅動輥表面，清除污物或包覆層</li>
+                                    <li>調整驅動輥壓力</li>
+                                    <li>檢查網部對中系統，確保運行正常</li>
+                                    <li>清潔網部輥面，改善摩擦係數</li>
+                                    <li>檢查傳動系統，確保動力充足</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 30</span>
+                                <div class="question-title">漿料在網上溜動應如何克服?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>克服方法：</strong></p>
+                                <ul>
+                                    <li>調整網速與漿速的速比，通常漿速略低於網速</li>
+                                    <li>調整頭箱唇板角度</li>
+                                    <li>檢查成型板設定，確保適當脫水</li>
+                                    <li>調整真空箱真空度分布</li>
+                                    <li>改善漿料分散性</li>
+                                    <li>使用網案輥或搖振裝置改善成型</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 31</span>
+                                <div class="question-title">網子如何修補?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>修補方法：</strong></p>
+                                <ul>
+                                    <li>縫合的方法太老舊(太耗費時間)，可將之接焊在一三角補綻片上(Triangular patch)</li>
+                                    <li>Le Pages 液體焊接劑是最有用的，可以阻止網織線鬆脫</li>
+                                    <li>在網邊及破裂區域的較小的損害可以很快的修補之</li>
+                                    <li>假如需要更換網子，用一支火柴就可以將之燒掉</li>
+                                    <li>可用幾點於網邊來標示網具的缺陷或損壞位置</li>
+                                    <li>縫補用焊接法，有時可切除整個區域，再以網的其他部份更換之</li>
+                                    <li>網具交接鼓起之處可以磨高或低些，且以網刷或金屬毛刷的一部份將損壞部份展開</li>
+                                    <li>修補之後，在網具邊做記號，旋轉網具使損壞部位在伸展輥下，再儘量張緊網具</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 32</span>
+                                <div class="question-title">網具的受損如何預防?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>預防措施：</strong></p>
+                                <ul>
+                                    <li>須確定伏輥時常在做研磨</li>
+                                    <li>把伏輥處兩端邊緣修切(大約1"的真空)，如此不會有任何的漿料存積在伏輥上</li>
+                                    <li>對於所存積的漿料肉眼看不出來，但是可以用手觸摸的出來</li>
+                                    <li><strong>檢查噴淋水的過濾器：</strong></li>
+                                    <li>- 防止任何侵蝕性的金屬進入</li>
+                                    <li>- 可以確保較適宜的噴淋水品質及避免噴淋水管的阻塞</li>
+                                    <li>檢查迴轉輥及胸輥的刮刀動作情形，如此沒有任何的存積物造成網子起隆條</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 33</span>
+                                <div class="question-title">網子發生摺痕(Crease)應做如何處理?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>處理方法：</strong></p>
+                                <ul>
+                                    <li><strong>斜紋摺痕：</strong>唯一的方法是停車在網子下面放置一塊板子，並且使用一羊毛刷將網子上的摺痕揪平</li>
+                                    <li><strong>縱向摺痕：</strong>網子是在全速度下運轉，且在摺痕區域的前頭壓力增加，則可以很快速的且更均勻的處理摺痕</li>
+                                    <li>最有效的工具是使用一鋼製的廚具湯匙，不要使用鋁製的</li>
+                                    <li>因為鋁製的湯匙太軟並且網子將會折斷或磨損鋁製湯匙</li>
+                                    <li>漿料上網或下網時均可使用此法</li>
+                                    <li><strong>靠近網邊的向下摺痕：</strong>可以使用一較長的且較硬的網棒(Wire pole)來揪平摺痕</li>
+                                    <li>最佳的位置是在伏輥及迴轉輥之間，將此棒移至所需要的區域附近，慢慢的帶至網邊</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 34</span>
+                                <div class="question-title">水印輥處發生壓潰應該如何克服?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>解決方案：</strong></p>
+                                <ul>
+                                    <li>調整水印輥壓力，避免過度加壓</li>
+                                    <li>檢查水印輥表面狀況，及時修復損傷</li>
+                                    <li>調整紙頁濕度，確保適當的強度</li>
+                                    <li>檢查網部脫水情況，避免濕度過高</li>
+                                    <li>優化水印輥位置和角度</li>
+                                    <li>使用適當的水印輥材質和硬度</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 35</span>
+                                <div class="question-title">在水印輥發生水印痕應如何克服?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>克服方法：</strong></p>
+                                <ul>
+                                    <li>調整水印輥壓力，確保均勻接觸</li>
+                                    <li>檢查水印輥表面清潔度</li>
+                                    <li>調整紙頁濕度，確保適當的可塑性</li>
+                                    <li>優化水印圖案設計，避免過深壓痕</li>
+                                    <li>檢查網部張力，確保紙頁平整</li>
+                                    <li>調整機速，給予充足的成型時間</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 36</span>
+                                <div class="question-title">纖維束(團)應如何消除?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>消除方法：</strong></p>
+                                <ul>
+                                    <li>改善打漿工藝，增加纖維分散</li>
+                                    <li>加強配料系統攪拌</li>
+                                    <li>使用分散劑改善纖維分散性</li>
+                                    <li>檢查淨漿系統，去除纖維束</li>
+                                    <li>調整頭箱濃度，避免過高</li>
+                                    <li>優化頭箱整流裝置</li>
+                                    <li>加強白水處理，減少循環累積</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 37</span>
+                                <div class="question-title">硫酸鋁的添加改變會如何影響到操作?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>影響分析：</strong></p>
+                                <ul>
+                                    <li><strong>增加硫酸鋁：</strong>降低pH值、改善施膠效果、提高留著率、可能影響紙張強度</li>
+                                    <li><strong>減少硫酸鋁：</strong>提高pH值、施膠效果下降、留著率降低、可能改善紙張強度</li>
+                                    <li><strong>最佳用量：</strong>根據施膠劑類型和紙種，通常在1-3%之間</li>
+                                    <li><strong>調整原則：</strong>配合pH值監控，逐步調整</li>
+                                    <li><strong>注意事項：</strong>過量使用可能導致設備腐蝕和紙張脆化</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 38</span>
+                                <div class="question-title">如何使離心式淨漿機達到最大的淨漿效率?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>優化措施：</strong></p>
+                                <ul>
+                                    <li>調整進漿濃度至最佳範圍(0.5-1.5%)</li>
+                                    <li>控制進漿壓力，確保穩定流量</li>
+                                    <li>定期清理篩鼓，防止堵塞</li>
+                                    <li>調整良漿與尾漿比例</li>
+                                    <li>監控尾漿濃度，避免過度排放</li>
+                                    <li>優化轉子轉速，提高分離效率</li>
+                                    <li>定期檢查和更換磨損部件</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 39</span>
+                                <div class="question-title">濕部其他操作要點</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>綜合要點：</strong></p>
+                                <ul>
+                                    <li>定期監控和記錄關鍵操作參數</li>
+                                    <li>建立標準操作程序(SOP)</li>
+                                    <li>加強操作人員培訓</li>
+                                    <li>實施預防性維護計劃</li>
+                                    <li>優化化學品使用，降低成本</li>
+                                    <li>持續改進工藝，提高效率</li>
+                                    <li>建立質量控制體系</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section2" class="section section-color-2">
+                    <div class="section-header">
+                        <div class="section-title">
+                            第二節：壓水部操作指引
+                            <span class="section-badge">22個問題</span>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="questions-container">
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 1</span>
+                                <div class="question-title">壓水部毛布的選擇原則</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>選擇要點：</strong></p>
+                                <ul>
+                                    <li>根據紙種選擇適當的毛布類型</li>
+                                    <li>考慮透氣性和脫水能力</li>
+                                    <li>評估耐磨性和使用壽命</li>
+                                    <li>確保表面平滑度符合要求</li>
+                                    <li>選擇適當的接頭方式</li>
+                                    <li>考慮清洗和維護便利性</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 2</span>
+                                <div class="question-title">如何正確安裝壓水部毛布?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>安裝步驟：</strong></p>
+                                <ul>
+                                    <li>徹底清潔所有壓輥表面</li>
+                                    <li>檢查毛布接頭質量</li>
+                                    <li>按正確方向穿布</li>
+                                    <li>調整初始張力至適當值</li>
+                                    <li>確保毛布運行平穩</li>
+                                    <li>調整導向系統</li>
+                                    <li>啟動噴淋水系統</li>
+                                    <li>慢速試運轉並觀察</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 3</span>
+                                <div class="question-title">壓水部壓力如何調整?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>調整原則：</strong></p>
+                                <ul>
+                                    <li>根據紙張定量和濕度調整壓力</li>
+                                    <li>第一壓區壓力較輕，逐漸增加</li>
+                                    <li>確保橫向壓力分布均勻</li>
+                                    <li>監控紙頁濕度變化</li>
+                                    <li>避免壓力過大導致壓潰</li>
+                                    <li>定期校準壓力表</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 4</span>
+                                <div class="question-title">毛布張力如何控制?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制方法：</strong></p>
+                                <ul>
+                                    <li>使用張力計定期測量</li>
+                                    <li>根據毛布類型設定適當張力</li>
+                                    <li>確保橫向張力均勻</li>
+                                    <li>隨運行時間適當調整</li>
+                                    <li>避免過緊導致毛布損傷</li>
+                                    <li>監控毛布伸長情況</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 5</span>
+                                <div class="question-title">壓水部噴淋水系統如何管理?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>管理要點：</strong></p>
+                                <ul>
+                                    <li>調整噴淋水壓力和流量</li>
+                                    <li>確保噴嘴覆蓋均勻</li>
+                                    <li>定期清洗過濾器</li>
+                                    <li>檢查噴嘴是否堵塞</li>
+                                    <li>控制水溫，避免過冷或過熱</li>
+                                    <li>使用清潔劑時注意濃度</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 6</span>
+                                <div class="question-title">如何防止毛布污染?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>預防措施：</strong></p>
+                                <ul>
+                                    <li>定期清洗毛布，保持清潔</li>
+                                    <li>使用適當的清潔劑</li>
+                                    <li>調整噴淋水系統</li>
+                                    <li>控制漿料pH值</li>
+                                    <li>減少黏性物質累積</li>
+                                    <li>定期檢查毛布狀況</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 7</span>
+                                <div class="question-title">毛布導向系統如何調整?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>調整方法：</strong></p>
+                                <ul>
+                                    <li>檢查感應器工作狀態</li>
+                                    <li>校準導向基準位置</li>
+                                    <li>調整控制靈敏度</li>
+                                    <li>確保液壓系統正常</li>
+                                    <li>定期潤滑導向裝置</li>
+                                    <li>監控毛布運行軌跡</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 8</span>
+                                <div class="question-title">壓水部真空系統如何優化?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>優化措施：</strong></p>
+                                <ul>
+                                    <li>調整各真空箱真空度</li>
+                                    <li>檢查密封條狀況</li>
+                                    <li>清理真空箱面板</li>
+                                    <li>確保排水暢通</li>
+                                    <li>監控真空泵效率</li>
+                                    <li>優化真空度分布曲線</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 9</span>
+                                <div class="question-title">如何處理壓水部紙頁斷裂?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>處理步驟：</strong></p>
+                                <ul>
+                                    <li>立即停車，清理斷紙</li>
+                                    <li>檢查斷裂原因</li>
+                                    <li>調整壓力分布</li>
+                                    <li>檢查毛布狀況</li>
+                                    <li>調整紙頁濕度</li>
+                                    <li>優化引紙操作</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 10</span>
+                                <div class="question-title">壓水部如何提高脫水效率?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>提高方法：</strong></p>
+                                <ul>
+                                    <li>優化壓力分布</li>
+                                    <li>選用高透氣性毛布</li>
+                                    <li>調整真空度</li>
+                                    <li>保持毛布清潔</li>
+                                    <li>優化壓區配置</li>
+                                    <li>控制紙頁入壓濕度</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 11</span>
+                                <div class="question-title">毛布使用壽命如何延長?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>延長措施：</strong></p>
+                                <ul>
+                                    <li>定期清洗和維護</li>
+                                    <li>控制適當張力</li>
+                                    <li>避免過度壓力</li>
+                                    <li>使用適當清潔劑</li>
+                                    <li>定期檢查和記錄</li>
+                                    <li>及時處理異常情況</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 12</span>
+                                <div class="question-title">壓輥如何維護保養?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>維護要點：</strong></p>
+                                <ul>
+                                    <li>定期檢查輥面狀況</li>
+                                    <li>及時修復表面損傷</li>
+                                    <li>保持輥面清潔</li>
+                                    <li>檢查軸承潤滑</li>
+                                    <li>監控輥面溫度</li>
+                                    <li>定期測量輥徑</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 13</span>
+                                <div class="question-title">如何處理毛布摺痕?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>處理方法：</strong></p>
+                                <ul>
+                                    <li>停車處理嚴重摺痕</li>
+                                    <li>調整張力分布</li>
+                                    <li>檢查導向系統</li>
+                                    <li>使用專用工具撫平</li>
+                                    <li>必要時更換毛布</li>
+                                    <li>預防措施建立</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 14</span>
+                                <div class="question-title">壓水部濕度控制要點</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制要點：</strong></p>
+                                <ul>
+                                    <li>監控入壓和出壓濕度</li>
+                                    <li>調整壓力達到目標濕度</li>
+                                    <li>優化真空度設定</li>
+                                    <li>確保毛布脫水能力</li>
+                                    <li>控制壓區溫度</li>
+                                    <li>記錄濕度變化趨勢</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 15</span>
+                                <div class="question-title">如何減少壓水部能耗?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>節能措施：</strong></p>
+                                <ul>
+                                    <li>優化真空系統運行</li>
+                                    <li>提高機械脫水效率</li>
+                                    <li>減少蒸汽使用</li>
+                                    <li>回收利用熱能</li>
+                                    <li>定期維護設備</li>
+                                    <li>優化操作參數</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 16</span>
+                                <div class="question-title">壓水部紙頁質量問題診斷</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>常見問題及診斷：</strong></p>
+                                <ul>
+                                    <li><strong>壓痕：</strong>檢查壓輥表面、調整壓力</li>
+                                    <li><strong>濕度不均：</strong>檢查毛布狀況、調整真空</li>
+                                    <li><strong>起泡：</strong>調整壓力、檢查毛布透氣性</li>
+                                    <li><strong>強度下降：</strong>避免過度擠壓</li>
+                                    <li><strong>表面粗糙：</strong>檢查毛布表面狀況</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 17</span>
+                                <div class="question-title">毛布清洗系統優化</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>優化措施：</strong></p>
+                                <ul>
+                                    <li>選用適當清洗劑</li>
+                                    <li>調整噴淋水壓力</li>
+                                    <li>優化噴嘴配置</li>
+                                    <li>控制清洗水溫</li>
+                                    <li>定期深度清洗</li>
+                                    <li>監控清洗效果</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 18</span>
+                                <div class="question-title">壓水部引紙技巧</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>引紙要點：</strong></p>
+                                <ul>
+                                    <li>確保紙頁濕度適當</li>
+                                    <li>降低初始壓力</li>
+                                    <li>使用引紙繩輔助</li>
+                                    <li>逐步增加壓力</li>
+                                    <li>監控紙頁運行</li>
+                                    <li>及時處理異常</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 19</span>
+                                <div class="question-title">壓水部安全操作規範</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>安全要求：</strong></p>
+                                <ul>
+                                    <li>嚴格遵守操作規程</li>
+                                    <li>穿戴防護裝備</li>
+                                    <li>注意壓區危險區域</li>
+                                    <li>定期安全檢查</li>
+                                    <li>建立應急預案</li>
+                                    <li>加強安全培訓</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 20</span>
+                                <div class="question-title">壓水部設備潤滑管理</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>潤滑要點：</strong></p>
+                                <ul>
+                                    <li>制定潤滑計劃</li>
+                                    <li>選用適當潤滑劑</li>
+                                    <li>定期檢查潤滑狀況</li>
+                                    <li>監控軸承溫度</li>
+                                    <li>及時補充潤滑油</li>
+                                    <li>記錄潤滑維護</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 21</span>
+                                <div class="question-title">壓水部故障排除指南</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>常見故障處理：</strong></p>
+                                <ul>
+                                    <li><strong>毛布跑偏：</strong>調整導向系統、檢查張力</li>
+                                    <li><strong>脫水不良：</strong>檢查真空、清洗毛布</li>
+                                    <li><strong>壓力異常：</strong>檢查液壓系統、校準壓力表</li>
+                                    <li><strong>振動過大：</strong>檢查軸承、平衡輥子</li>
+                                    <li><strong>噴淋水堵塞：</strong>清洗過濾器和噴嘴</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 22</span>
+                                <div class="question-title">壓水部操作優化總結</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>優化要點：</strong></p>
+                                <ul>
+                                    <li>建立標準操作程序</li>
+                                    <li>定期培訓操作人員</li>
+                                    <li>實施預防性維護</li>
+                                    <li>持續改進工藝參數</li>
+                                    <li>加強質量監控</li>
+                                    <li>降低運行成本</li>
+                                    <li>提高生產效率</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section3" class="section section-color-3">
+                    <div class="section-header">
+                        <div class="section-title">
+                            第三節：烘缸部操作指引
+                            <span class="section-badge">19個問題</span>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="questions-container">
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 1</span>
+                                <div class="question-title">烘缸蒸汽壓力如何控制?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制方法：</strong></p>
+                                <ul>
+                                    <li>根據紙種和車速設定蒸汽壓力</li>
+                                    <li>採用分段控制，逐步降低壓力</li>
+                                    <li>使用自動控制系統穩定壓力</li>
+                                    <li>監控各烘缸壓力分布</li>
+                                    <li>調整冷凝水排放</li>
+                                    <li>優化蒸汽分配系統</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 2</span>
+                                <div class="question-title">如何處理烘缸冷凝水?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>處理要點：</strong></p>
+                                <ul>
+                                    <li>及時排除冷凝水，避免積水</li>
+                                    <li>使用虹吸管或旋轉接頭</li>
+                                    <li>檢查疏水閥工作狀況</li>
+                                    <li>監控冷凝水溫度</li>
+                                    <li>回收利用冷凝水熱能</li>
+                                    <li>定期清理排水系統</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 3</span>
+                                <div class="question-title">烘缸溫度分布如何優化?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>優化措施：</strong></p>
+                                <ul>
+                                    <li>採用分組蒸汽供應</li>
+                                    <li>前段高溫，後段逐漸降低</li>
+                                    <li>確保橫向溫度均勻</li>
+                                    <li>監控表面溫度分布</li>
+                                    <li>調整蒸汽壓力分配</li>
+                                    <li>定期檢查烘缸狀況</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 4</span>
+                                <div class="question-title">烘缸布如何選擇和使用?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>選擇和使用：</strong></p>
+                                <ul>
+                                    <li>根據紙種選擇適當材質</li>
+                                    <li>考慮透氣性和耐溫性</li>
+                                    <li>確保表面平滑度</li>
+                                    <li>正確安裝和張緊</li>
+                                    <li>定期清洗和維護</li>
+                                    <li>及時更換磨損布面</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 5</span>
+                                <div class="question-title">如何防止紙頁在烘缸上起泡?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>預防措施：</strong></p>
+                                <ul>
+                                    <li>控制入烘濕度，避免過濕</li>
+                                    <li>調整初始烘缸溫度，避免過高</li>
+                                    <li>確保紙頁與烘缸良好接觸</li>
+                                    <li>優化烘缸布張力</li>
+                                    <li>調整真空度分布</li>
+                                    <li>改善紙頁強度</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 6</span>
+                                <div class="question-title">烘缸表面如何清潔?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>清潔方法：</strong></p>
+                                <ul>
+                                    <li>使用刮刀定期清理</li>
+                                    <li>調整刮刀角度和壓力</li>
+                                    <li>使用適當清潔劑</li>
+                                    <li>定期深度清洗</li>
+                                    <li>檢查表面狀況</li>
+                                    <li>及時處理污染物</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 7</span>
+                                <div class="question-title">如何處理烘缸起皺?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>處理方法：</strong></p>
+                                <ul>
+                                    <li>調整烘缸布張力</li>
+                                    <li>檢查導輥對中情況</li>
+                                    <li>調整紙頁張力</li>
+                                    <li>優化烘缸溫度分布</li>
+                                    <li>檢查烘缸表面平整度</li>
+                                    <li>改善紙頁濕度均勻性</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 8</span>
+                                <div class="question-title">烘缸部如何節能降耗?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>節能措施：</strong></p>
+                                <ul>
+                                    <li>優化蒸汽壓力分布</li>
+                                    <li>回收冷凝水熱能</li>
+                                    <li>減少熱量散失</li>
+                                    <li>提高烘乾效率</li>
+                                    <li>使用保溫材料</li>
+                                    <li>定期維護設備</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 9</span>
+                                <div class="question-title">烘缸部引紙技巧</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>引紙要點：</strong></p>
+                                <ul>
+                                    <li>降低初始蒸汽壓力</li>
+                                    <li>使用引紙繩輔助</li>
+                                    <li>確保紙頁濕度適當</li>
+                                    <li>逐步提高溫度</li>
+                                    <li>監控紙頁運行</li>
+                                    <li>及時處理異常</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 10</span>
+                                <div class="question-title">如何控制紙頁出烘濕度?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制方法：</strong></p>
+                                <ul>
+                                    <li>調整蒸汽壓力和溫度</li>
+                                    <li>控制車速</li>
+                                    <li>優化烘缸數量配置</li>
+                                    <li>監控入烘濕度</li>
+                                    <li>使用濕度測量儀</li>
+                                    <li>建立控制曲線</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 11</span>
+                                <div class="question-title">烘缸部紙病診斷</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>常見紙病及處理：</strong></p>
+                                <ul>
+                                    <li><strong>起泡：</strong>降低溫度、控制濕度</li>
+                                    <li><strong>起皺：</strong>調整張力、檢查對中</li>
+                                    <li><strong>斷紙：</strong>優化溫度、改善強度</li>
+                                    <li><strong>條痕：</strong>清潔烘缸、檢查刮刀</li>
+                                    <li><strong>濕度不均：</strong>調整溫度分布</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 12</span>
+                                <div class="question-title">烘缸軸承如何維護?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>維護要點：</strong></p>
+                                <ul>
+                                    <li>定期檢查軸承溫度</li>
+                                    <li>及時補充潤滑油</li>
+                                    <li>監控振動情況</li>
+                                    <li>檢查密封狀況</li>
+                                    <li>定期更換潤滑油</li>
+                                    <li>記錄維護數據</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 13</span>
+                                <div class="question-title">蒸汽系統如何管理?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>管理要點：</strong></p>
+                                <ul>
+                                    <li>定期檢查管道和閥門</li>
+                                    <li>及時處理洩漏</li>
+                                    <li>保溫管道減少熱損</li>
+                                    <li>監控蒸汽品質</li>
+                                    <li>優化蒸汽分配</li>
+                                    <li>建立管理制度</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 14</span>
+                                <div class="question-title">烘缸部安全操作規範</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>安全要求：</strong></p>
+                                <ul>
+                                    <li>嚴格遵守操作規程</li>
+                                    <li>穿戴防護裝備</li>
+                                    <li>注意高溫危險</li>
+                                    <li>定期安全檢查</li>
+                                    <li>建立應急預案</li>
+                                    <li>加強安全培訓</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 15</span>
+                                <div class="question-title">如何提高烘乾效率?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>提高措施：</strong></p>
+                                <ul>
+                                    <li>優化溫度分布</li>
+                                    <li>提高紙頁與烘缸接觸</li>
+                                    <li>改善通風系統</li>
+                                    <li>降低入烘濕度</li>
+                                    <li>使用高效烘缸布</li>
+                                    <li>定期維護設備</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 16</span>
+                                <div class="question-title">烘缸部通風系統管理</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>管理要點：</strong></p>
+                                <ul>
+                                    <li>調整通風量和風速</li>
+                                    <li>優化氣罩設計</li>
+                                    <li>回收利用熱空氣</li>
+                                    <li>控制濕度和溫度</li>
+                                    <li>定期清理通風管道</li>
+                                    <li>監控通風效果</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 17</span>
+                                <div class="question-title">烘缸部質量控制要點</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制要點：</strong></p>
+                                <ul>
+                                    <li>監控出烘濕度</li>
+                                    <li>檢查紙張平滑度</li>
+                                    <li>控制紙張緊度</li>
+                                    <li>檢查外觀質量</li>
+                                    <li>記錄操作參數</li>
+                                    <li>建立質量標準</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 18</span>
+                                <div class="question-title">烘缸部故障排除</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>常見故障處理：</strong></p>
+                                <ul>
+                                    <li><strong>溫度異常：</strong>檢查蒸汽系統、清理冷凝水</li>
+                                    <li><strong>振動過大：</strong>檢查軸承、平衡烘缸</li>
+                                    <li><strong>烘缸布跑偏：</strong>調整導輥、檢查張力</li>
+                                    <li><strong>蒸汽洩漏：</strong>檢查接頭、更換密封</li>
+                                    <li><strong>烘乾不良：</strong>優化溫度、檢查接觸</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 19</span>
+                                <div class="question-title">烘缸部操作優化總結</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>優化要點：</strong></p>
+                                <ul>
+                                    <li>建立標準操作程序</li>
+                                    <li>定期培訓操作人員</li>
+                                    <li>實施預防性維護</li>
+                                    <li>持續改進工藝參數</li>
+                                    <li>加強能源管理</li>
+                                    <li>提高產品質量</li>
+                                    <li>降低生產成本</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section4" class="section section-color-4">
+                    <div class="section-header">
+                        <div class="section-title">
+                            第四節：表面上膠部操作指引
+                            <span class="section-badge">3個問題</span>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="questions-container">
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 1</span>
+                                <div class="question-title">表面上膠劑如何選擇和使用?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>選擇和使用要點：</strong></p>
+                                <ul>
+                                    <li>根據紙種和用途選擇上膠劑類型</li>
+                                    <li>控制上膠劑濃度和黏度</li>
+                                    <li>調整上膠量以達到目標效果</li>
+                                    <li>確保上膠劑分散均勻</li>
+                                    <li>監控上膠效果和質量</li>
+                                    <li>定期檢查上膠劑性能</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 2</span>
+                                <div class="question-title">施膠壓榨如何操作?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>操作要點：</strong></p>
+                                <ul>
+                                    <li>調整施膠壓榨壓力</li>
+                                    <li>控制上膠量均勻性</li>
+                                    <li>確保紙頁與輥面良好接觸</li>
+                                    <li>監控施膠後濕度</li>
+                                    <li>定期清潔輥面</li>
+                                    <li>檢查輥面狀況</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 3</span>
+                                <div class="question-title">表面上膠質量控制</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>質量控制要點：</strong></p>
+                                <ul>
+                                    <li>檢測施膠度和滲透性</li>
+                                    <li>監控上膠量和均勻性</li>
+                                    <li>檢查紙張表面強度</li>
+                                    <li>控制印刷適性</li>
+                                    <li>評估抗水性能</li>
+                                    <li>記錄質量數據</li>
+                                    <li>及時調整工藝參數</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section5" class="section section-color-5">
+                    <div class="section-header">
+                        <div class="section-title">
+                            第五節：壓光機操作指引
+                            <span class="section-badge">13個問題</span>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="questions-container">
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 1</span>
+                                <div class="question-title">壓光機壓力如何調整?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>調整原則：</strong></p>
+                                <ul>
+                                    <li>根據紙張定量和要求設定壓力</li>
+                                    <li>逐步增加壓力，避免過度壓光</li>
+                                    <li>確保橫向壓力均勻分布</li>
+                                    <li>監控紙張平滑度變化</li>
+                                    <li>調整各輥壓力分配</li>
+                                    <li>定期校準壓力系統</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 2</span>
+                                <div class="question-title">壓光輥溫度如何控制?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制方法：</strong></p>
+                                <ul>
+                                    <li>根據紙種設定適當溫度</li>
+                                    <li>使用加熱系統控制輥溫</li>
+                                    <li>確保溫度分布均勻</li>
+                                    <li>監控輥面溫度</li>
+                                    <li>調整冷卻系統</li>
+                                    <li>優化溫度曲線</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 3</span>
+                                <div class="question-title">如何提高紙張平滑度?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>提高措施：</strong></p>
+                                <ul>
+                                    <li>增加壓光壓力</li>
+                                    <li>提高壓光輥溫度</li>
+                                    <li>增加壓光道數</li>
+                                    <li>控制紙張濕度</li>
+                                    <li>使用超級壓光機</li>
+                                    <li>優化輥面狀況</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 4</span>
+                                <div class="question-title">壓光輥如何維護?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>維護要點：</strong></p>
+                                <ul>
+                                    <li>定期研磨輥面</li>
+                                    <li>檢查輥面硬度</li>
+                                    <li>清潔輥面污物</li>
+                                    <li>檢查軸承狀況</li>
+                                    <li>監控輥面溫度</li>
+                                    <li>記錄維護數據</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 5</span>
+                                <div class="question-title">如何防止壓光起皺?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>預防措施：</strong></p>
+                                <ul>
+                                    <li>調整紙頁張力</li>
+                                    <li>確保輥面平行度</li>
+                                    <li>控制紙張濕度</li>
+                                    <li>檢查導輥對中</li>
+                                    <li>優化壓力分布</li>
+                                    <li>避免過度壓光</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 6</span>
+                                <div class="question-title">壓光機引紙技巧</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>引紙要點：</strong></p>
+                                <ul>
+                                    <li>降低初始壓力</li>
+                                    <li>使用引紙繩輔助</li>
+                                    <li>確保紙頁濕度適當</li>
+                                    <li>逐步增加壓力</li>
+                                    <li>監控紙頁運行</li>
+                                    <li>及時處理異常</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 7</span>
+                                <div class="question-title">壓光對紙張性能的影響</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>影響分析：</strong></p>
+                                <ul>
+                                    <li><strong>平滑度：</strong>提高表面平滑度</li>
+                                    <li><strong>光澤度：</strong>增加紙張光澤</li>
+                                    <li><strong>緊度：</strong>提高紙張緊度</li>
+                                    <li><strong>厚度：</strong>減少紙張厚度</li>
+                                    <li><strong>強度：</strong>可能降低撕裂強度</li>
+                                    <li><strong>不透明度：</strong>可能降低不透明度</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 8</span>
+                                <div class="question-title">超級壓光機操作要點</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>操作要點：</strong></p>
+                                <ul>
+                                    <li>控制軟輥表面溫度</li>
+                                    <li>調整線壓力</li>
+                                    <li>控制紙張濕度</li>
+                                    <li>監控軟輥磨損</li>
+                                    <li>定期更換軟輥</li>
+                                    <li>優化壓光效果</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 9</span>
+                                <div class="question-title">壓光機紙病診斷</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>常見紙病及處理：</strong></p>
+                                <ul>
+                                    <li><strong>起皺：</strong>調整張力、檢查對中</li>
+                                    <li><strong>壓痕：</strong>檢查輥面、調整壓力</li>
+                                    <li><strong>光澤不均：</strong>檢查溫度、調整壓力</li>
+                                    <li><strong>斷紙：</strong>降低壓力、改善強度</li>
+                                    <li><strong>厚度不均：</strong>調整壓力分布</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 10</span>
+                                <div class="question-title">壓光機安全操作規範</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>安全要求：</strong></p>
+                                <ul>
+                                    <li>嚴格遵守操作規程</li>
+                                    <li>穿戴防護裝備</li>
+                                    <li>注意壓區危險</li>
+                                    <li>定期安全檢查</li>
+                                    <li>建立應急預案</li>
+                                    <li>加強安全培訓</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 11</span>
+                                <div class="question-title">壓光質量控制要點</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制要點：</strong></p>
+                                <ul>
+                                    <li>監控平滑度和光澤度</li>
+                                    <li>檢查厚度均勻性</li>
+                                    <li>控制緊度變化</li>
+                                    <li>檢查外觀質量</li>
+                                    <li>記錄操作參數</li>
+                                    <li>建立質量標準</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 12</span>
+                                <div class="question-title">壓光機故障排除</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>常見故障處理：</strong></p>
+                                <ul>
+                                    <li><strong>壓力異常：</strong>檢查液壓系統、校準壓力表</li>
+                                    <li><strong>溫度異常：</strong>檢查加熱系統、調整冷卻</li>
+                                    <li><strong>振動過大：</strong>檢查軸承、平衡輥子</li>
+                                    <li><strong>輥面磨損：</strong>及時研磨、更換輥子</li>
+                                    <li><strong>張力異常：</strong>調整張力系統</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 13</span>
+                                <div class="question-title">壓光機操作優化總結</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>優化要點：</strong></p>
+                                <ul>
+                                    <li>建立標準操作程序</li>
+                                    <li>定期培訓操作人員</li>
+                                    <li>實施預防性維護</li>
+                                    <li>持續改進工藝參數</li>
+                                    <li>加強質量監控</li>
+                                    <li>提高產品質量</li>
+                                    <li>降低運行成本</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section6" class="section section-color-6">
+                    <div class="section-header">
+                        <div class="section-title">
+                            第六節：複捲機操作指引
+                            <span class="section-badge">11個問題</span>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="questions-container">
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 1</span>
+                                <div class="question-title">複捲張力如何控制?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制方法：</strong></p>
+                                <ul>
+                                    <li>根據紙種設定適當張力</li>
+                                    <li>使用張力控制系統</li>
+                                    <li>確保張力均勻穩定</li>
+                                    <li>監控張力變化</li>
+                                    <li>調整制動系統</li>
+                                    <li>優化張力曲線</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 2</span>
+                                <div class="question-title">如何控制紙卷緊度?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制要點：</strong></p>
+                                <ul>
+                                    <li>調整捲取張力</li>
+                                    <li>控制壓輥壓力</li>
+                                    <li>使用錐度張力控制</li>
+                                    <li>監控紙卷硬度</li>
+                                    <li>優化捲取速度</li>
+                                    <li>確保紙卷質量</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 3</span>
+                                <div class="question-title">複捲機刀具如何調整?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>調整方法：</strong></p>
+                                <ul>
+                                    <li>確保刀具鋒利</li>
+                                    <li>調整切紙角度</li>
+                                    <li>控制切紙壓力</li>
+                                    <li>定期更換刀片</li>
+                                    <li>檢查切邊質量</li>
+                                    <li>優化切紙位置</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 4</span>
+                                <div class="question-title">如何防止紙卷起皺?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>預防措施：</strong></p>
+                                <ul>
+                                    <li>控制適當張力</li>
+                                    <li>確保紙幅平整</li>
+                                    <li>調整導輥對中</li>
+                                    <li>檢查壓輥狀況</li>
+                                    <li>優化捲取速度</li>
+                                    <li>避免張力波動</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 5</span>
+                                <div class="question-title">紙卷接頭如何處理?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>處理方法：</strong></p>
+                                <ul>
+                                    <li>使用適當接頭方式</li>
+                                    <li>確保接頭牢固</li>
+                                    <li>控制接頭厚度</li>
+                                    <li>檢查接頭質量</li>
+                                    <li>標記接頭位置</li>
+                                    <li>優化接頭工藝</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 6</span>
+                                <div class="question-title">複捲機速度如何控制?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制方法：</strong></p>
+                                <ul>
+                                    <li>根據紙種設定速度</li>
+                                    <li>使用變頻調速系統</li>
+                                    <li>確保速度穩定</li>
+                                    <li>監控速度變化</li>
+                                    <li>優化加減速曲線</li>
+                                    <li>協調各部分速度</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 7</span>
+                                <div class="question-title">如何提高複捲質量?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>提高措施：</strong></p>
+                                <ul>
+                                    <li>優化張力控制</li>
+                                    <li>改善紙卷緊度</li>
+                                    <li>提高切邊質量</li>
+                                    <li>確保紙卷外觀</li>
+                                    <li>加強質量檢查</li>
+                                    <li>定期維護設備</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 8</span>
+                                <div class="question-title">複捲機紙病診斷</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>常見紙病及處理：</strong></p>
+                                <ul>
+                                    <li><strong>起皺：</strong>調整張力、檢查對中</li>
+                                    <li><strong>鬆卷：</strong>增加張力、調整壓力</li>
+                                    <li><strong>緊卷：</strong>降低張力、減少壓力</li>
+                                    <li><strong>切邊不良：</strong>更換刀具、調整角度</li>
+                                    <li><strong>斷紙：</strong>優化張力、檢查設備</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 9</span>
+                                <div class="question-title">複捲機安全操作規範</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>安全要求：</strong></p>
+                                <ul>
+                                    <li>嚴格遵守操作規程</li>
+                                    <li>穿戴防護裝備</li>
+                                    <li>注意運轉部位</li>
+                                    <li>定期安全檢查</li>
+                                    <li>建立應急預案</li>
+                                    <li>加強安全培訓</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 10</span>
+                                <div class="question-title">複捲機故障排除</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>常見故障處理：</strong></p>
+                                <ul>
+                                    <li><strong>張力異常：</strong>檢查張力系統、調整參數</li>
+                                    <li><strong>速度不穩：</strong>檢查傳動系統、調整控制</li>
+                                    <li><strong>切紙不良：</strong>更換刀具、調整壓力</li>
+                                    <li><strong>對中偏差：</strong>調整導輥、檢查感應器</li>
+                                    <li><strong>振動異常：</strong>檢查軸承、平衡輥子</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 11</span>
+                                <div class="question-title">複捲機操作優化總結</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>優化要點：</strong></p>
+                                <ul>
+                                    <li>建立標準操作程序</li>
+                                    <li>定期培訓操作人員</li>
+                                    <li>實施預防性維護</li>
+                                    <li>持續改進工藝參數</li>
+                                    <li>加強質量監控</li>
+                                    <li>提高生產效率</li>
+                                    <li>降低運行成本</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section7" class="section section-color-7">
+                    <div class="section-header">
+                        <div class="section-title">
+                            第七節：傳動系統操作指引
+                            <span class="section-badge">2個問題</span>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="questions-container">
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 1</span>
+                                <div class="question-title">傳動系統如何維護保養?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>維護要點：</strong></p>
+                                <ul>
+                                    <li>定期檢查傳動部件</li>
+                                    <li>及時補充潤滑油</li>
+                                    <li>監控軸承溫度</li>
+                                    <li>檢查皮帶張力</li>
+                                    <li>清潔傳動裝置</li>
+                                    <li>記錄維護數據</li>
+                                    <li>定期更換磨損件</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 2</span>
+                                <div class="question-title">傳動系統故障診斷與處理</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>常見故障及處理：</strong></p>
+                                <ul>
+                                    <li><strong>振動異常：</strong>檢查軸承、平衡部件、調整對中</li>
+                                    <li><strong>噪音過大：</strong>檢查潤滑、調整間隙、更換磨損件</li>
+                                    <li><strong>溫度過高：</strong>改善潤滑、檢查負荷、調整冷卻</li>
+                                    <li><strong>速度不穩：</strong>檢查控制系統、調整參數、維修電機</li>
+                                    <li><strong>皮帶打滑：</strong>調整張力、更換皮帶、檢查輪面</li>
+                                    <li><strong>聯軸器故障：</strong>檢查對中、更換損壞件、調整間隙</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section8" class="section section-color-8">
+                    <div class="section-header">
+                        <div class="section-title">
+                            第八節：紙張性質與紙病診斷
+                            <span class="section-badge">綜合診斷</span>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="questions-container">
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">診斷 1</span>
+                                <div class="question-title">紙張物理性質檢測與控制</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>主要性質及控制：</strong></p>
+                                <ul>
+                                    <li><strong>定量：</strong>控制頭箱濃度、調整唇板開度、穩定車速</li>
+                                    <li><strong>厚度：</strong>調整壓光壓力、控制緊度、優化配料</li>
+                                    <li><strong>平滑度：</strong>增加壓光、提高溫度、改善纖維</li>
+                                    <li><strong>白度：</strong>控制漂白、減少雜質、調整染料</li>
+                                    <li><strong>不透明度：</strong>增加填料、控制打漿、優化配比</li>
+                                    <li><strong>強度：</strong>改善打漿、增加長纖維、優化施膠</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">診斷 2</span>
+                                <div class="question-title">常見紙病綜合診斷</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>紙病類型及原因：</strong></p>
+                                <ul>
+                                    <li><strong>污點：</strong>清潔系統、檢查過濾、改善白水</li>
+                                    <li><strong>針孔：</strong>除氣處理、控制pH、使用消泡劑</li>
+                                    <li><strong>起泡：</strong>降低溫度、控制濕度、調整壓力</li>
+                                    <li><strong>起皺：</strong>調整張力、檢查對中、優化壓力</li>
+                                    <li><strong>斑點：</strong>改善分散、優化配料、清理系統</li>
+                                    <li><strong>條痕：</strong>清潔設備、調整脫水、檢查輥面</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">診斷 3</span>
+                                <div class="question-title">紙張勻度問題診斷</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>勻度改善措施：</strong></p>
+                                <ul>
+                                    <li>優化頭箱整流裝置</li>
+                                    <li>調整網部振動</li>
+                                    <li>改善漿料分散</li>
+                                    <li>控制頭箱濃度</li>
+                                    <li>優化脫水曲線</li>
+                                    <li>使用助留助濾劑</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">診斷 4</span>
+                                <div class="question-title">紙張強度問題分析</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>強度提升方法：</strong></p>
+                                <ul>
+                                    <li><strong>抗張強度：</strong>提高打漿度、增加長纖維、改善施膠</li>
+                                    <li><strong>撕裂強度：</strong>降低打漿度、增加長纖維、減少壓光</li>
+                                    <li><strong>耐破強度：</strong>優化打漿、改善交織、控制濕度</li>
+                                    <li><strong>耐折度：</strong>選用柔韌纖維、控制打漿、優化配方</li>
+                                    <li><strong>表面強度：</strong>改善施膠、增加表面處理、控制填料</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">診斷 5</span>
+                                <div class="question-title">紙張印刷適性問題</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>改善措施：</strong></p>
+                                <ul>
+                                    <li><strong>吸墨性：</strong>調整施膠度、控制緊度、優化表面</li>
+                                    <li><strong>平滑度：</strong>增加壓光、提高溫度、改善纖維</li>
+                                    <li><strong>白度：</strong>控制漂白、減少雜質、調整染料</li>
+                                    <li><strong>不透明度：</strong>增加填料、控制打漿、優化配比</li>
+                                    <li><strong>表面強度：</strong>改善施膠、增加表面處理</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="section9" class="section section-color-9">
+                    <div class="section-header">
+                        <div class="section-title">
+                            第九節：紙廠管理與監督
+                            <span class="section-badge">19個問題</span>
+                        </div>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                    <div class="questions-container">
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 1</span>
+                                <div class="question-title">生產計劃如何制定?</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>制定要點：</strong></p>
+                                <ul>
+                                    <li>根據訂單需求安排生產</li>
+                                    <li>考慮設備能力和效率</li>
+                                    <li>優化紙種切換順序</li>
+                                    <li>平衡原料庫存</li>
+                                    <li>預留維護時間</li>
+                                    <li>建立應急預案</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 2</span>
+                                <div class="question-title">質量管理體系建立</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>體系要素：</strong></p>
+                                <ul>
+                                    <li>制定質量標準和規範</li>
+                                    <li>建立檢測和監控系統</li>
+                                    <li>實施過程控制</li>
+                                    <li>開展質量培訓</li>
+                                    <li>建立追溯機制</li>
+                                    <li>持續改進質量</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 3</span>
+                                <div class="question-title">設備維護管理</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>管理要點：</strong></p>
+                                <ul>
+                                    <li>制定維護計劃</li>
+                                    <li>實施預防性維護</li>
+                                    <li>建立維護記錄</li>
+                                    <li>管理備件庫存</li>
+                                    <li>培訓維護人員</li>
+                                    <li>評估維護效果</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 4</span>
+                                <div class="question-title">成本控制措施</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>控制方法：</strong></p>
+                                <ul>
+                                    <li>優化原料使用</li>
+                                    <li>降低能源消耗</li>
+                                    <li>減少浪費和損失</li>
+                                    <li>提高生產效率</li>
+                                    <li>改善設備利用率</li>
+                                    <li>加強成本核算</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 5</span>
+                                <div class="question-title">人員培訓與管理</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>管理要點：</strong></p>
+                                <ul>
+                                    <li>制定培訓計劃</li>
+                                    <li>開展技能培訓</li>
+                                    <li>建立考核機制</li>
+                                    <li>激勵員工積極性</li>
+                                    <li>培養技術骨幹</li>
+                                    <li>加強團隊建設</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 6</span>
+                                <div class="question-title">安全生產管理</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>管理措施：</strong></p>
+                                <ul>
+                                    <li>建立安全制度</li>
+                                    <li>開展安全培訓</li>
+                                    <li>定期安全檢查</li>
+                                    <li>配備防護設備</li>
+                                    <li>建立應急預案</li>
+                                    <li>強化安全意識</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 7</span>
+                                <div class="question-title">環保管理要求</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>管理要點：</strong></p>
+                                <ul>
+                                    <li>達標排放廢水</li>
+                                    <li>控制廢氣排放</li>
+                                    <li>妥善處理固廢</li>
+                                    <li>降低噪音污染</li>
+                                    <li>節約能源資源</li>
+                                    <li>推進清潔生產</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 8</span>
+                                <div class="question-title">原料管理與控制</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>管理要點：</strong></p>
+                                <ul>
+                                    <li>建立原料標準</li>
+                                    <li>實施進廠檢驗</li>
+                                    <li>優化庫存管理</li>
+                                    <li>控制原料質量</li>
+                                    <li>降低採購成本</li>
+                                    <li>建立供應商評價</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 9</span>
+                                <div class="question-title">生產數據管理</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>管理措施：</strong></p>
+                                <ul>
+                                    <li>建立數據採集系統</li>
+                                    <li>實施實時監控</li>
+                                    <li>分析生產趨勢</li>
+                                    <li>優化工藝參數</li>
+                                    <li>建立數據庫</li>
+                                    <li>生成分析報告</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 10</span>
+                                <div class="question-title">能源管理優化</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>優化措施：</strong></p>
+                                <ul>
+                                    <li>監控能源消耗</li>
+                                    <li>優化用能結構</li>
+                                    <li>回收利用餘熱</li>
+                                    <li>改進設備效率</li>
+                                    <li>推廣節能技術</li>
+                                    <li>建立考核機制</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 11</span>
+                                <div class="question-title">班組管理制度</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>制度要點：</strong></p>
+                                <ul>
+                                    <li>建立交接班制度</li>
+                                    <li>實施崗位責任制</li>
+                                    <li>開展班組競賽</li>
+                                    <li>加強現場管理</li>
+                                    <li>建立獎懲機制</li>
+                                    <li>促進團隊協作</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 12</span>
+                                <div class="question-title">技術改進與創新</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>推進措施：</strong></p>
+                                <ul>
+                                    <li>鼓勵技術創新</li>
+                                    <li>開展技術攻關</li>
+                                    <li>引進先進技術</li>
+                                    <li>優化工藝流程</li>
+                                    <li>建立創新機制</li>
+                                    <li>推廣應用成果</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 13</span>
+                                <div class="question-title">客戶服務管理</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>服務要點：</strong></p>
+                                <ul>
+                                    <li>了解客戶需求</li>
+                                    <li>確保產品質量</li>
+                                    <li>及時交付產品</li>
+                                    <li>處理客戶投訴</li>
+                                    <li>提供技術支持</li>
+                                    <li>建立長期關係</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 14</span>
+                                <div class="question-title">庫存管理優化</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>優化措施：</strong></p>
+                                <ul>
+                                    <li>建立庫存標準</li>
+                                    <li>實施分類管理</li>
+                                    <li>優化庫存水平</li>
+                                    <li>加快周轉速度</li>
+                                    <li>降低庫存成本</li>
+                                    <li>建立預警機制</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 15</span>
+                                <div class="question-title">現場5S管理</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>實施要點：</strong></p>
+                                <ul>
+                                    <li><strong>整理：</strong>區分必需與非必需品</li>
+                                    <li><strong>整頓：</strong>物品定位定量放置</li>
+                                    <li><strong>清掃：</strong>保持現場清潔</li>
+                                    <li><strong>清潔：</strong>維持整理整頓成果</li>
+                                    <li><strong>素養：</strong>養成良好習慣</li>
+                                    <li>定期檢查評比</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 16</span>
+                                <div class="question-title">應急管理體系</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>體系建設：</strong></p>
+                                <ul>
+                                    <li>建立應急預案</li>
+                                    <li>組建應急隊伍</li>
+                                    <li>配備應急物資</li>
+                                    <li>開展應急演練</li>
+                                    <li>建立報告機制</li>
+                                    <li>總結改進措施</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 17</span>
+                                <div class="question-title">績效考核管理</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>考核要點：</strong></p>
+                                <ul>
+                                    <li>建立考核指標</li>
+                                    <li>制定考核標準</li>
+                                    <li>實施定期考核</li>
+                                    <li>反饋考核結果</li>
+                                    <li>落實獎懲措施</li>
+                                    <li>持續改進績效</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 18</span>
+                                <div class="question-title">信息化管理推進</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>推進措施：</strong></p>
+                                <ul>
+                                    <li>建立管理系統</li>
+                                    <li>實現數據共享</li>
+                                    <li>優化業務流程</li>
+                                    <li>提高管理效率</li>
+                                    <li>加強數據分析</li>
+                                    <li>推進智能製造</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="question-card">
+                            <div class="question-header">
+                                <span class="question-number">問題 19</span>
+                                <div class="question-title">持續改進機制</div>
+                                <span class="toggle-icon">▼</span>
+                            </div>
+                            <div class="answer-content">
+                                <p><strong>改進措施：</strong></p>
+                                <ul>
+                                    <li>建立改進目標</li>
+                                    <li>識別改進機會</li>
+                                    <li>實施改進措施</li>
+                                    <li>評估改進效果</li>
+                                    <li>標準化優秀做法</li>
+                                    <li>推廣成功經驗</li>
+                                    <li>建立PDCA循環</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <div class="back-to-top" id="backToTop">↑</div>
+
+    <a href="https://kuse.ai" target="_blank" class="kuse-branding">
+        <span>made with</span>
+        <svg viewBox="0,0,160,44" xmlns="http://www.w3.org/2000/svg"><path d="m.01,20.65C-.43,8.25,9.3-2.03,22.04.34,34.78,2.72,43.29,8.32,43.29,22.9s-8.66,19.01-22.03,20.3C7.9,44.5.46,33.05.01,20.65z" fill="currentColor"/><path fill-rule="evenodd" clip-rule="evenodd" d="m146.76,7.94c8.07,0,13.24,6.15,13.24,14.58v1.39h-20.75c.45,4.05,3.51,7.37,8.57,7.37,2.62,0,5.73-1.05,7.62-2.94l2.67,3.83c-2.67,2.55-6.62,3.88-10.9,3.88-8.07,0-14.08-5.6-14.08-14.08,0-7.76,5.67-14.02,13.63-14.02zm0,4.77c-5.01,0-7.29,3.83-7.57,7.1h15.13c-.11-3.16-2.28-7.1-7.57-7.1z" fill="currentColor"/><path d="m86.64,24.49c0,4.15,2.39,6.84,6.84,6.84,4.4,0,6.84-2.69,6.84-6.84V8.55h5.37v16.33c0,6.7-4.06,11.14-12.21,11.14-8.21,0-12.21-4.5-12.21-11.09V8.55h5.37v15.94zm32.99-16.55c4.49,0,8.06,1.47,10.6,3.86l-2.59,3.81c-2.05-2-5.28-3.08-8.06-3.08-2.88,0-4.84,1.37-4.84,3.32,0,1.91,2.64,2.54,5.81,3.27,4.59,1.08,10.26,2.4,10.26,8.46,0,4.94-3.76,8.41-11.14,8.41-4.98,0-8.94-1.76-11.24-4.11l2.54-4.11c1.86,1.91,5.18,3.67,8.84,3.67,3.91,0,5.57-1.66,5.57-3.62,0-2.3-2.88-2.98-6.21-3.76-4.54-1.08-9.87-2.3-9.87-8.06,0-4.5,4.2-8.06,10.31-8.06zM60.79,20.82,71.44,8.55h6.5L66.46,21.26,78.82,35.44h-6.5l-9.28-11.1-2.25,2.49v8.6h-5.33V8.55h5.33v12.27z" fill="currentColor"/></svg>
+    </a>
+
+    <script src="https://cdn.kuse.ai/sdk.prd.js"></script>
+
+    <script>
+        const navItems = document.querySelectorAll(`.nav-item`);
+        const sections = document.querySelectorAll(`.section`);
+        const sectionHeaders = document.querySelectorAll(`.section-header`);
+        const questionHeaders = document.querySelectorAll(`.question-header`);
+        const backToTop = document.getElementById(`backToTop`);
+        const searchBox = document.getElementById(`searchBox`);
+
+        navItems.forEach(item => {
+            item.addEventListener(`click`, () => {
+                const sectionId = item.getAttribute(`data-section`);
+                const section = document.getElementById(sectionId);
+                
+                navItems.forEach(nav => nav.classList.remove(`active`));
+                item.classList.add(`active`);
+                
+                section.scrollIntoView({ behavior: `smooth`, block: `start` });
+            });
+        });
+
+        sectionHeaders.forEach(header => {
+            header.addEventListener(`click`, () => {
+                const container = header.nextElementSibling;
+                const icon = header.querySelector(`.toggle-icon`);
+                
+                if (container.style.display === `none`) {
+                    container.style.display = `grid`;
+                    icon.classList.remove(`collapsed`);
+                } else {
+                    container.style.display = `none`;
+                    icon.classList.add(`collapsed`);
+                }
+            });
+        });
+
+        questionHeaders.forEach(header => {
+            header.addEventListener(`click`, () => {
+                const answer = header.nextElementSibling;
+                const icon = header.querySelector(`.toggle-icon`);
+                
+                answer.classList.toggle(`show`);
+                icon.classList.toggle(`collapsed`);
+            });
+        });
+
+        window.addEventListener(`scroll`, () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add(`show`);
+            } else {
+                backToTop.classList.remove(`show`);
+            }
+        });
+
+        backToTop.addEventListener(`click`, () => {
+            window.scrollTo({ top: 0, behavior: `smooth` });
+        });
+
+        searchBox.addEventListener(`input`, (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            const questionCards = document.querySelectorAll(`.question-card`);
+            
+            questionCards.forEach(card => {
+                const title = card.querySelector(`.question-title`).textContent.toLowerCase();
+                const content = card.querySelector(`.answer-content`).textContent.toLowerCase();
+                
+                if (searchTerm === `` || title.includes(searchTerm) || content.includes(searchTerm)) {
+                    card.style.display = `block`;
+                    if (searchTerm !== ``) {
+                        const section = card.closest(`.section`);
+                        const container = section.querySelector(`.questions-container`);
+                        const icon = section.querySelector(`.section-header .toggle-icon`);
+                        container.style.display = `grid`;
+                        icon.classList.remove(`collapsed`);
+                    }
+                } else {
+                    card.style.display = `none`;
+                }
+            });
+        });
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const sectionId = entry.target.id;
+                    navItems.forEach(item => {
+                        if (item.getAttribute(`data-section`) === sectionId) {
+                            navItems.forEach(nav => nav.classList.remove(`active`));
+                            item.classList.add(`active`);
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.2 });
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
